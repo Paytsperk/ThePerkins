@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Our Wedding Invitation</title>
+    <style>
+      :root {
+        --bg: #fff8f8;
+        --accent: #ff7a9b;
+        --accent-dark: #dd5f7b;
+        --text: #53353c;
+        --card: #fffdfd;
+        --shadow: 0 20px 45px rgba(117, 60, 72, 0.16);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Segoe UI", "Trebuchet MS", sans-serif;
+        background: linear-gradient(135deg, #fff6f9 0%, var(--bg) 100%);
+        color: var(--text);
+        min-height: 100vh;
+      }
+
+      .app {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 24px;
+      }
+
+      .step {
+        display: none;
+        width: 100%;
+        max-width: 860px;
+        animation: fadeUp 0.6s ease both;
+      }
+
+      .step.active {
+        display: block;
+      }
+
+      .welcome {
+        display: grid;
+        place-items: center;
+      }
+
+      .envelope {
+        position: relative;
+        width: min(92vw, 430px);
+        height: 280px;
+        cursor: pointer;
+        perspective: 1200px;
+        margin: 0 auto;
+      }
+
+      .envelope__back,
+      .envelope__front,
+      .envelope__flap,
+      .envelope__letter {
+        position: absolute;
+        inset: 0;
+        border-radius: 16px;
+        transform-style: preserve-3d;
+      }
+
+      .envelope__back {
+        background: linear-gradient(145deg, #ffd0dd, #f7a5b5);
+        box-shadow: var(--shadow);
+      }
+
+      .envelope__front {
+        background: linear-gradient(145deg, #ffc7d7, #f7a5b5);
+        clip-path: polygon(0 0, 100% 0, 100% 70%, 50% 100%, 0 70%);
+        z-index: 3;
+      }
+
+      .envelope__flap {
+        background: linear-gradient(145deg, #f8a2b5, #e97b93);
+        clip-path: polygon(0 0, 100% 0, 50% 100%);
+        transform-origin: top center;
+        z-index: 4;
+      }
+
+      .envelope__letter {
+        top: 14px;
+        left: 14px;
+        right: 14px;
+        bottom: 42px;
+        background: var(--card);
+        border: 2px solid rgba(221, 95, 123, 0.2);
+        padding: 24px;
+        display: grid;
+        place-items: center;
+        text-align: center;
+        box-shadow: inset 0 0 0 1px rgba(255,255,255,0.6);
+        transform: translateY(8px);
+        opacity: 0;
+        transition: all 0.6s ease;
+        z-index: 2;
+      }
+
+      .envelope__letter h1 {
+        margin: 0 0 10px;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .envelope__letter p {
+        margin: 4px 0;
+        font-size: 1rem;
+      }
+
+      .envelope.open .envelope__flap {
+        transform: rotateX(180deg);
+        z-index: 1;
+      }
+
+      .envelope.open .envelope__letter {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .card {
+        background: rgba(255, 255, 255, 0.92);
+        border-radius: 24px;
+        box-shadow: var(--shadow);
+        padding: 30px;
+        border: 1px solid rgba(221, 95, 123, 0.15);
+      }
+
+      .eyebrow {
+        display: inline-block;
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.3em;
+        color: var(--accent-dark);
+        margin-bottom: 8px;
+      }
+
+      h2 {
+        margin: 0 0 10px;
+        font-size: clamp(1.6rem, 3vw, 2.2rem);
+      }
+
+      .lead {
+        margin: 0 0 18px;
+        line-height: 1.7;
+        color: #7b5961;
+      }
+
+      .illustration {
+        background: linear-gradient(135deg, #fff7fb, #ffe2ea);
+        border-radius: 20px;
+        padding: 18px;
+        margin: 20px 0 24px;
+        display: grid;
+        place-items: center;
+      }
+
+      .btn-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        margin-top: 20px;
+      }
+
+      button {
+        border: none;
+        border-radius: 999px;
+        padding: 12px 20px;
+        font-size: 1rem;
+        font-weight: 700;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 20px rgba(221, 95, 123, 0.18);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: white;
+      }
+
+      .btn-secondary {
+        background: #ffe8ee;
+        color: var(--accent-dark);
+      }
+
+      .details {
+        display: grid;
+        gap: 12px;
+        margin-top: 14px;
+        color: #6d4d54;
+      }
+
+      .details strong {
+        color: var(--text);
+      }
+
+      .embed {
+        width: 100%;
+        min-height: 500px;
+        border: 0;
+        border-radius: 16px;
+        background: #fef7f9;
+        box-shadow: inset 0 0 0 1px rgba(221, 95, 123, 0.15);
+      }
+
+      .note {
+        font-size: 0.95rem;
+        color: #8a6470;
+        margin-top: 10px;
+      }
+
+      .final-grid {
+        display: grid;
+        gap: 18px;
+      }
+
+      .small-card {
+        background: #fff7fa;
+        border: 1px solid rgba(221, 95, 123, 0.14);
+        border-radius: 18px;
+        padding: 18px;
+      }
+
+      .small-card h3 {
+        margin-top: 0;
+        margin-bottom: 8px;
+      }
+
+      @keyframes fadeUp {
+        from {
+          opacity: 0;
+          transform: translateY(14px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 700px) {
+        .card {
+          padding: 22px;
+        }
+
+        .embed {
+          min-height: 420px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="app">
+      <section class="step welcome active" id="step-welcome">
+        <div class="envelope" id="envelope" role="button" tabindex="0" aria-label="Open the wedding invitation">
+          <div class="envelope__back"></div>
+          <div class="envelope__flap"></div>
+          <div class="envelope__front"></div>
+          <div class="envelope__letter">
+            <div>
+              <p class="eyebrow">You’re invited</p>
+              <h1>Our Wedding</h1>
+              <p>Tap the envelope to open your invitation.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step-invitation">
+        <div class="card">
+          <p class="eyebrow">Invitation</p>
+          <h2>We’re getting married</h2>
+          <p class="lead">Please join us for an evening of love, laughter, and celebration as we begin this next chapter together.</p>
+
+          <div class="illustration" aria-label="Placeholder dog illustration">
+            <svg width="240" height="180" viewBox="0 0 240 180" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect x="20" y="24" width="200" height="132" rx="20" fill="#FFF8FA"/>
+              <circle cx="78" cy="76" r="24" fill="#5F3A2C"/>
+              <circle cx="165" cy="76" r="24" fill="#5F3A2C"/>
+              <circle cx="70" cy="68" r="6" fill="#FFF7F0"/>
+              <circle cx="157" cy="68" r="6" fill="#FFF7F0"/>
+              <ellipse cx="120" cy="92" rx="36" ry="32" fill="#E8A27A"/>
+              <path d="M93 116C102 132 139 132 148 116" stroke="#8B4B2E" stroke-width="8" stroke-linecap="round"/>
+              <path d="M60 72C54 38 86 18 104 32" stroke="#7D4E2A" stroke-width="10" stroke-linecap="round"/>
+              <path d="M181 72C188 38 156 18 138 32" stroke="#7D4E2A" stroke-width="10" stroke-linecap="round"/>
+              <path d="M74 44C71 27 55 18 43 24" stroke="#7D4E2A" stroke-width="8" stroke-linecap="round"/>
+              <path d="M169 44C172 27 188 18 200 24" stroke="#7D4E2A" stroke-width="8" stroke-linecap="round"/>
+              <rect x="62" y="118" width="116" height="16" rx="8" fill="#C98154"/>
+            </svg>
+          </div>
+
+          <div class="details">
+            <div><strong>Date:</strong> Saturday, October 18, 2026</div>
+            <div><strong>Time:</strong> 5:30 PM</div>
+            <div><strong>Location:</strong> Rosewood Estate, Austin, Texas</div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-primary" id="to-form">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step-form">
+        <div class="card">
+          <p class="eyebrow">RSVP</p>
+          <h2>Please let us know you’re coming</h2>
+          <p class="lead">We’d love to hear from you. Replace the form below with your own Google Form link when you’re ready.</p>
+
+          <iframe
+            class="embed"
+            title="Guest RSVP form"
+            src="https://docs.google.com/forms/d/e/1FAIpQLSftv4Q3FfA7h5f9NTc5uH4oYjn5JfKQ7rKnQJ0V0o6NQJr4iw/viewform?embedded=true"
+          ></iframe>
+
+          <p class="note">The form above is a placeholder embed. Swap in your Google Form URL to make it live.</p>
+
+          <div class="btn-row">
+            <button class="btn-primary" id="to-final">Continue to the final page</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="step" id="step-final">
+        <div class="card">
+          <p class="eyebrow">Thank you</p>
+          <h2>We can’t wait to celebrate with you</h2>
+          <p class="lead">Your presence means the world to us. We’ve included a few details below for the big day.</p>
+
+          <div class="final-grid">
+            <div class="small-card">
+              <h3>Registry</h3>
+              <p>We’re registered at our favorite home and honeymoon stores. A contribution to our future together would mean so much.</p>
+            </div>
+            <div class="small-card">
+              <h3>Wedding Details</h3>
+              <p>Dress code: cocktail attire. Parking is available onsite. Please arrive 15 minutes early so we can begin on time.</p>
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="btn-secondary" id="restart">Start again</button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      const envelope = document.getElementById('envelope');
+      const steps = [...document.querySelectorAll('.step')];
+      const invitationStep = document.getElementById('step-invitation');
+      const formStep = document.getElementById('step-form');
+      const finalStep = document.getElementById('step-final');
+
+      function showStep(stepId) {
+        steps.forEach((step) => step.classList.remove('active'));
+        document.getElementById(stepId).classList.add('active');
+      }
+
+      envelope.addEventListener('click', () => {
+        envelope.classList.add('open');
+        setTimeout(() => showStep('step-invitation'), 650);
+      });
+
+      envelope.addEventListener('keydown', (event) => {
+        if (event.key === 'Enter' || event.key === ' ') {
+          event.preventDefault();
+          envelope.click();
+        }
+      });
+
+      document.getElementById('to-form').addEventListener('click', () => showStep('step-form'));
+      document.getElementById('to-final').addEventListener('click', () => showStep('step-final'));
+      document.getElementById('restart').addEventListener('click', () => {
+        envelope.classList.remove('open');
+        showStep('step-welcome');
+      });
+    </script>
+  </body>
+</html>
